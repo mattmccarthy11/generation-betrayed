@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generation Betrayed | How Boomers Failed Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero .shock-stat {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+        }
+
+        .hero .shock-stat .number {
+            font-size: 4rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 10px;
+            color: #ffd700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero .shock-stat .description {
+            font-size: 1.3rem;
+            line-height: 1.5;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #2d3748;
+        }
+
+        .section-dark {
+            background: #f7fafc;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .stat-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        /* Image Container */
+        .image-container {
+            margin: 60px auto;
+            max-width: 900px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 80px 20px;
+            margin: 80px 0;
+        }
+
+        .comparison h2 {
+            color: white;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .comparison-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .comparison-card .year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .comparison-card .metric {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        /* Facts Section */
+        .facts-list {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .fact-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #f5576c;
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transform: translateX(5px);
+        }
+
+        .fact-item .fact-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .fact-item p {
+            font-size: 1.15rem;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+
+        /* Call to Action */
+        .cta {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .shock-stat .number {
+                font-size: 3rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="animate-in">GENERATION BETRAYED</h1>
+            <p class="subtitle animate-in">How the Boomer Generation Systematically Failed the Future</p>
+
+            <div class="shock-stat animate-in">
+                <span class="number">$232,368</span>
+                <p class="description">The equivalent annual purchasing power of a minimum wage worker in 1969, measured in today's gold-adjusted dollars. Today's minimum wage? Just <strong>$15,080</strong>. <br><br><strong>You are a joke to them.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Numbers Don't Lie -->
+    <section>
+        <div class="container">
+            <h2>The Numbers Don't Lie</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="icon">💰</span>
+                    <h3>$83 Trillion</h3>
+                    <p>Baby Boomers control over <strong>50% of all U.S. household wealth</strong>, despite representing only 21% of the population. Meanwhile, they created a system that actively prevents wealth accumulation for younger generations.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">🏠</span>
+                    <h3>72%</h3>
+                    <p>Of U.S. renters are now <strong>age 30 or older</strong>. Homeownership, once a stepping stone by age 25, is now delayed until 35, 40, and beyond—if it happens at all.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">📉</span>
+                    <h3>90%</h3>
+                    <p>Millennials and Gen Z together own just <strong>$17 trillion—only 10%</strong> of total household wealth, despite being the largest generations by population size.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">🔻</span>
+                    <h3>-94%</h3>
+                    <p>The loss in purchasing power of minimum wage from 1969 to today. What once could buy a house, car, and support a family now barely covers rent in most cities.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">⚖️</span>
+                    <h3>Tax Theft</h3>
+                    <p>Young workers pay the highest proportion of income in taxes to fund Social Security, Medicare, and other benefits they'll likely <strong>never receive at the same level</strong>.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">🎓</span>
+                    <h3>$1.7 Trillion</h3>
+                    <p>Total student loan debt crushing younger generations. Boomers paid for college with summer jobs. Today's students take on mortgage-sized debt for the same degree.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Wealth Transfer Scam -->
+    <section class="section-dark">
+        <div class="container">
+            <h2>The Great Wealth Transfer Scam</h2>
+
+            <div class="image-container">
+                <img src="figure2.png" alt="Direct Taxes and Entitlements by Age" onerror="this.style.display='none'">
+                <p class="image-caption">The system revealed: Younger generations actively subsidize Boomers through taxes, despite Boomers controlling over 50% of all wealth. This system only worked when each generation could expect a better future—that promise is now broken.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>👵 Boomers</h3>
+                    <p><strong>$83 Trillion</strong><br>53% of total household wealth<br>21% of population<br>Peak earning years: 1980s-2000s<br>Median home price when they bought: $17,000</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>🧑 Gen X</h3>
+                    <p><strong>$43 Trillion</strong><br>27% of total household wealth<br>20% of population<br>Caught in the squeeze<br>First to see declining prospects</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>👨‍💻 Millennials + Gen Z</h3>
+                    <p><strong>$17 Trillion</strong><br>10% of total household wealth<br>46% of population<br>Highest education costs ever<br>Median home price now: $436,000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Then vs Now Comparison -->
+    <div class="comparison">
+        <div class="container">
+            <h2>The Boomer Economy vs. Today's Reality</h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="year">1969 (Boomer Era)</div>
+                    <div class="metric">💵 Min. wage: $1.30/hour</div>
+                    <div class="metric">🏡 Median home: $17,000 (1.4x annual income)</div>
+                    <div class="metric">🎓 College tuition: $330/year</div>
+                    <div class="metric">🏥 Healthcare: Affordable or employer-paid</div>
+                    <div class="metric">💪 Purchasing power: $232,368/year equivalent</div>
+                    <div class="metric">🎯 Reality: One income supports family + home</div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="year">2024 (Our Reality)</div>
+                    <div class="metric">💵 Min. wage: $7.25/hour</div>
+                    <div class="metric">🏡 Median home: $436,000 (8.2x annual income)</div>
+                    <div class="metric">🎓 College tuition: $35,000/year</div>
+                    <div class="metric">🏥 Healthcare: Crushing debt or bankruptcy</div>
+                    <div class="metric">💪 Purchasing power: $15,080/year</div>
+                    <div class="metric">🎯 Reality: Two incomes barely cover rent</div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="year">The Math</div>
+                    <div class="metric">🏠 Home prices up 2,465%</div>
+                    <div class="metric">🎓 Tuition up 10,500%</div>
+                    <div class="metric">💵 Wages up 457%</div>
+                    <div class="metric">📉 Purchasing power down 94%</div>
+                    <div class="metric">💸 Cost of living up 800%</div>
+                    <div class="metric">😡 Who benefits? Baby Boomers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Betrayal: Specific Failures -->
+    <section>
+        <div class="container">
+            <h2>The Betrayal: How They Failed Us</h2>
+
+            <div class="facts-list">
+                <div class="fact-item">
+                    <div class="fact-number">01</div>
+                    <p><strong>Housing as Investment, Not Shelter:</strong> Boomers transformed housing from a basic need into a speculative investment vehicle. They enacted zoning laws, blocked development, and treated homes as retirement funds—pricing out entire generations. They bought homes for $30K and now sell them for $800K, calling it "smart investing" while young families can't afford rent.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">02</div>
+                    <p><strong>Wage Stagnation by Design:</strong> Since 1971, productivity increased 77% while wages grew only 12%. Boomers in leadership positions systematically suppressed wages, busted unions, and shipped jobs overseas—all while their own retirement accounts ballooned. They got theirs, then pulled up the ladder.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">03</div>
+                    <p><strong>Education Turned Debt Trap:</strong> Boomers paid for college with summer jobs. Average tuition in 1970: $394/year. They then cut state funding for education, turned universities into profit centers, and created a $1.7 trillion student debt crisis. They got free rides and left us with mortgage-sized debt for the same degree.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">04</div>
+                    <p><strong>Healthcare Privatization:</strong> Boomers enjoyed employer-sponsored healthcare and now receive Medicare at 65. They then supported policies that made healthcare a for-profit industry, where insulin costs $300/month and a broken arm costs $10,000. Medical bankruptcy didn't exist in their youth—now it's the #1 cause of bankruptcy.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">05</div>
+                    <p><strong>Environmental Destruction:</strong> Boomers inherited a planet and systematically destroyed it for profit. They knew about climate change since the 1970s but chose oil profits over planetary survival. Now they'll die before facing consequences, leaving us with melting ice caps, mass extinction, and trillion-dollar climate disasters.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">06</div>
+                    <p><strong>Social Security Ponzi Scheme:</strong> Boomers designed and benefited from Social Security—a system where young workers pay for retiree benefits. They paid in when there were 5 workers per retiree. Now there are 3 workers per retiree, and the system is projected to be insolvent by 2035. They'll get their checks; we'll get IOUs.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">07</div>
+                    <p><strong>Wealth Hoarding:</strong> Boomers control $83 trillion—more than Gen X, Millennials, and Gen Z combined. They lived through the greatest economic expansion in history, enjoyed 30-year careers with pensions, bought assets when they were cheap, and now lecture young people about "financial responsibility" while we can't afford rent.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">08</div>
+                    <p><strong>Corporate Greed Normalized:</strong> Boomers pioneered shareholder capitalism, offshoring, and "maximizing shareholder value" at the expense of workers, communities, and long-term stability. CEO-to-worker pay was 20:1 in 1965. By 2023, it's 399:1. They enriched themselves while destroying the middle class.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">09</div>
+                    <p><strong>Political Gridlock:</strong> Boomers have held political power for 30+ years—presidency, Congress, courts, state governments. They've accomplished: massive debt, crumbling infrastructure, broken healthcare, climate inaction, and wealth inequality not seen since the Gilded Age. Their legacy is dysfunction and refusal to solve problems.</p>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-number">10</div>
+                    <p><strong>The Gaslighting:</strong> After creating every crisis facing young people, Boomers blame us for it. "Stop buying avocado toast." "Just work harder." "We had it tough too." No. You paid $330/year for college. Your minimum wage bought a house. Your healthcare was affordable. You. Are. A. Joke. To. Them.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Renting Crisis -->
+    <section class="section-dark">
+        <div class="container">
+            <h2>The American Dream Is Dead</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="icon">🏢</span>
+                    <h3>Renting: The New Normal</h3>
+                    <p>Renting is no longer a stepping stone for young 20-somethings. It's become a lifestyle. More Americans are being priced out of homeownership until age 35, 40, and beyond. <strong>72% of U.S. renters are now age 30 or older.</strong> This wasn't an accident—it was engineered by policies that benefit asset-holders.</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">📊</span>
+                    <h3>Median Home Price</h3>
+                    <p>When Boomers bought homes in the 1970s, median price was <strong>$17,000</strong> (1.4x median income). Today's median home price: <strong>$436,000</strong> (8.2x median income). The math is simple: they made housing unaffordable, then told us to "work harder."</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="icon">💸</span>
+                    <h3>Rent as % of Income</h3>
+                    <p>In 1970, median rent was 20% of income. Today, it's <strong>36-50%</strong> in most cities. Young people spend more on rent than Boomers spent on mortgages—and they're building zero equity. This is wealth extraction, not housing policy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Wake Up.</h2>
+            <p>The system is rigged. The promises were broken. The future was stolen.<br>
+            It's time to demand accountability and systemic change.</p>
+            <a href="#share" class="cta-button">Share This Truth</a>
+            <p style="margin-top: 40px; font-size: 1rem; opacity: 0.7;">
+                Share these facts. Spread the word. Demand change.<br>
+                Because they won't fix what they broke.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Generation Betrayed | The numbers don't lie. The system is broken. The promise is dead.</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                All statistics sourced from U.S. Census Bureau, Federal Reserve, Bureau of Labor Statistics, and economic research data.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .fact-item, .comparison-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
